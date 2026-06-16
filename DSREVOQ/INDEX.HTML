@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BHFL Portal | DSR EVOQ Master Matrix</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="global-nav">
+      <div class="nav-container">
+        <a href="index.html" class="nav-link"
+          ><i class="fa-solid fa-calculator"></i> Milestone Matrix</a
+        >
+        <a href="emi-explanation.html" class="nav-link"
+          ><i class="fa-solid fa-chart-line"></i> CYE Scheme Explainer</a
+        >
+        <a href="eligibility.html" class="nav-link"
+          ><i class="fa-solid fa-id-card"></i> Loan Eligibility</a
+        >
+        <a href="documents.html" class="nav-link"
+          ><i class="fa-solid fa-file-invoice"></i> Documents Required</a
+        >
+        <a href="features.html" class="nav-link"
+          ><i class="fa-solid fa-star"></i> Product Features</a
+        >
+      </div>
+    </nav>
+    <div class="circle-bg"></div>
+    <div class="plus-icon p1">+</div>
+    <div class="plus-icon p2">+</div>
+
+    <div class="app-container">
+      <header class="hero-section">
+        <div class="brand-box">
+          <div class="logo-container">
+            <img
+              src="Bajaj_Finance_Logo_2025.svg.png"
+              alt="Bajaj Housing Finance Limited"
+              class="brand-logo"
+            />
+          </div>
+          <h1 class="main-title">
+            BAJAJ HOUSING <br />FINANCE LIMITED <span class="abbr">(BHFL)</span>
+          </h1>
+          <div class="project-tag">DSR EVOQ</div>
+        </div>
+        <div class="divider"></div>
+        <div class="benefits-box">
+          <ul class="feature-list">
+            <li class="feature-item" style="--delay: 1">
+              <i class="fa-solid fa-circle-check icon"></i>
+              <span>CONSTRUCTION FINANCE BY BAJAJ</span>
+            </li>
+            <li class="feature-item" style="--delay: 2">
+              <i class="fa-solid fa-circle-check icon"></i>
+              <span>ZERO PROCESSING FEE BY BAJAJ</span>
+            </li>
+            <li class="feature-item" style="--delay: 3">
+              <i class="fa-solid fa-circle-check icon"></i>
+              <span>ZERO SALE AGREEMENT ESTAMP CHARGES</span>
+            </li>
+            <li class="feature-item" style="--delay: 4">
+              <i class="fa-solid fa-circle-check icon"></i>
+              <span>BEST RATE OF INTEREST</span>
+            </li>
+            <li class="feature-item" style="--delay: 5">
+              <i class="fa-solid fa-circle-check icon"></i>
+              <span>DOOR TO DOOR FACILITY</span>
+            </li>
+          </ul>
+          <button class="cta-btn" id="scrollBtn">
+            Open Dynamic Calculator Engine
+            <i class="fa-solid fa-arrow-down"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="calculator-section" id="calculatorEngine">
+        <div class="grid-layout">
+          <div class="card input-panel">
+            <h2><i class="fa-solid fa-sliders"></i> Adjust Parameters</h2>
+            <div class="input-group">
+              <label for="cop">Cost of Property (COP) (₹)</label>
+              <input type="number" id="cop" value="28300000" step="100000" />
+            </div>
+            <div class="input-row">
+              <div class="input-group">
+                <label for="ocrPercent">Customer Upfront / OCR (%)</label>
+                <input
+                  type="number"
+                  id="ocrPercent"
+                  value="5"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                />
+              </div>
+              <div class="input-group">
+                <label for="fundingPercent">Max Funding Allocation (%)</label>
+                <input
+                  type="number"
+                  id="fundingPercent"
+                  value="90"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                />
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="input-group">
+                <label for="roi">Rate of Interest (ROI % p.a.)</label>
+                <input type="number" id="roi" value="7.35" step="0.01" />
+              </div>
+              <div class="input-group">
+                <label for="tenure">Tenure (Months)</label>
+                <input type="number" id="tenure" value="264" />
+              </div>
+            </div>
+            <div class="scheme-info">
+              <h3>
+                <i class="fa-solid fa-circle-info"></i> Balance Balancing Logic
+              </h3>
+              <p>
+                When selecting <b>5% OCR</b>, the customer pays 5% initially,
+                and BHFL covers the other 5%. On the 9th floor (3%) and 27th
+                floor (2%), the customer pays that percentage, and it is
+                automatically subtracted from BHFL's funding for that row.
+              </p>
+            </div>
+            <div class="summary-badges">
+              <div class="badge">
+                <span class="label">Total BHFL Funding Val</span
+                ><span class="val" id="totalLoanVal">₹2,54,70,000</span>
+              </div>
+              <div class="badge secure">
+                <span class="label">Customer OCR Target</span
+                ><span class="val" id="upfrontVal">₹14,15,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card table-panel">
+            <h2>
+              <i class="fa-solid fa-calculator"></i> Matrix Milestone
+              Disbursement Schedule
+            </h2>
+            <div class="table-wrapper">
+              <table id="scheduleTable">
+                <thead>
+                  <tr>
+                    <th>Milestone Stage</th>
+                    <th>Demand %</th>
+                    <th>Client Paid (₹)</th>
+                    <th>BHFL Disb. (₹)</th>
+                    <th>Total Cum. Disb (₹)</th>
+                    <th>Pre-EMI (₹)</th>
+                    <th>Full EMI (₹)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

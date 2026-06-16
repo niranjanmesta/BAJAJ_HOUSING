@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Construction Linked CYE Scheme | BHFL Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="global-nav">
+      <div class="nav-container">
+        <a href="index.html" class="nav-link"
+          ><i class="fa-solid fa-calculator"></i> Milestone Matrix</a
+        >
+        <a href="emi-explanation.html" class="nav-link active"
+          ><i class="fa-solid fa-chart-line"></i> CYE Scheme Explainer</a
+        >
+        <a href="eligibility.html" class="nav-link"
+          ><i class="fa-solid fa-id-card"></i> Loan Eligibility</a
+        >
+        <a href="documents.html" class="nav-link"
+          ><i class="fa-solid fa-file-invoice"></i> Documents Required</a
+        >
+        <a href="features.html" class="nav-link"
+          ><i class="fa-solid fa-star"></i> Product Features</a
+        >
+      </div>
+    </nav>
+
+    <div class="circle-bg"></div>
+
+    <div class="app-container">
+      <header class="hero-section">
+        <div class="brand-box">
+          <div class="logo-container">
+            <img
+              src="Bajaj_Finance_Logo_2025.svg.png"
+              alt="Bajaj Housing Finance Limited"
+              class="brand-logo"
+            />
+          </div>
+          <h1 class="main-title">
+            CONSTRUCTION-LINKED <br /><span class="highlight-text"
+              >CYE FIXED SCHEME</span
+            >
+          </h1>
+          <div class="project-tag">Builder Demand Engine</div>
+        </div>
+        <div class="divider"></div>
+        <div class="benefits-box">
+          <p class="scheme-intro-text">
+            As per
+            <b>Shuvenkar - EMI & Choose Your EMI calculator_updated (1).xlsx</b
+            >, the 10% Customer OCR is handled upfront. The remaining
+            <b>90% Bajaj Loan</b> is dynamically disbursed inside a 36-month
+            construction window. Interest accumulates strictly on the actual
+            disbursed volume.
+          </p>
+          <div
+            class="summary-badges"
+            style="
+              margin-top: 15px;
+              grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            "
+          >
+            <div class="badge secure">
+              <span class="label">Disbursal Target</span
+              ><span class="val">100% over 36 Mo.</span>
+            </div>
+            <div class="badge">
+              <span class="label">Holiday Fixed EMI</span
+              ><span class="val">₹45,000 / mo</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="calculator-section">
+        <div class="grid-layout">
+          <div class="card input-panel">
+            <h2><i class="fa-solid fa-gears"></i> Scheme Variables</h2>
+
+            <div class="input-group">
+              <label for="cyeLoanAmt"
+                >Net Bajaj Loan Amount (90% Funding) (₹)</label
+              >
+              <input
+                type="number"
+                id="cyeLoanAmt"
+                value="25470000"
+                step="50000"
+              />
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="cyeRoi">Interest Rate (% p.a.)</label>
+                <input type="number" id="cyeRoi" value="7.35" step="0.01" />
+              </div>
+              <div class="input-group">
+                <label for="cyeTenor">Total Tenor (Months)</label>
+                <input type="number" id="cyeTenor" value="240" />
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="holidayPeriod">Construction Window (Months)</label>
+                <input type="number" id="holidayPeriod" value="36" />
+              </div>
+              <div class="input-group">
+                <label for="chosenEmi">Chosen Fixed EMI (₹)</label>
+                <input type="number" id="chosenEmi" value="45000" step="5000" />
+              </div>
+            </div>
+
+            <div
+              class="scheme-info"
+              style="border-left-color: var(--accent-orange)"
+            >
+              <h3><i class="fa-solid fa-circle-info"></i> How it computes:</h3>
+              <p>
+                Interest tracks builder demands over the first 36 months. Any
+                difference between your chosen ₹45k payment and the actual
+                disbursed interest capitalizes into the principal base before
+                full amortization strikes at month 37.
+              </p>
+            </div>
+
+            <div class="summary-badges" style="margin-top: 15px">
+              <div class="badge">
+                <span class="label">Post Month 36 Full EMI</span
+                ><span class="val" id="lblNormalEmi">Calculating...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card table-panel">
+            <h2>
+              <i class="fa-solid fa-list-check"></i> Construction Demand Linked
+              Schedule
+            </h2>
+            <div class="table-wrapper">
+              <table id="cyeScheduleTable">
+                <thead>
+                  <tr>
+                    <th>Mo.</th>
+                    <th>Stage Phase</th>
+                    <th>EMI Paid (₹)</th>
+                    <th>Disbursed Interest (₹)</th>
+                    <th>Principal Adjustment (₹)</th>
+                    <th>Capitalized Balance (₹)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="emi-explanation.js"></script>
+  </body>
+</html>
